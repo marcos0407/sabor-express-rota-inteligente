@@ -1,0 +1,28 @@
+Sabor Express | Rota Inteligente
+Deposito: C3 | Entregas: 10 | Entregadores: 3
+Mapa: grade 5x5; ruas bloqueadas: B2-B3 e D3-D4.
+
+Entregador 1
+  Zona K-Means / ordem de visita: B2, A1, A4
+  Rota A*: C3 -> C2 -> B2 -> A2 -> A1 -> A2 -> A3 -> A4 -> B4 -> C4 -> C3
+  Distancia da rota: 10.8 km
+  Vertices expandidos (A*): 49
+  Referencia em ordem de chegada: A1, A4, B2, B5 (19.4 km)
+Entregador 2
+  Zona K-Means / ordem de visita: C5, B5, D4, E5
+  Rota A*: C3 -> C4 -> C5 -> B5 -> C5 -> D5 -> D4 -> D5 -> E5 -> E4 -> D4 -> C4 -> C3
+  Distancia da rota: 13.6 km
+  Vertices expandidos (A*): 69
+  Referencia em ordem de chegada: C1, C5, D2 (13.6 km)
+Entregador 3
+  Zona K-Means / ordem de visita: C1, D2, E1
+  Rota A*: C3 -> C2 -> C1 -> C2 -> D2 -> D1 -> E1 -> E2 -> D2 -> C2 -> C3
+  Distancia da rota: 11.6 km
+  Vertices expandidos (A*): 47
+  Referencia em ordem de chegada: D4, E1, E5 (16.0 km)
+
+Comparacao para o mesmo numero de entregadores:
+  Referencia: 49.0 km
+  K-Means + vizinho mais proximo + A*: 36.0 km
+  Diferenca (referencia - otimizada): +13.0 km (+26.5%)
+  Diferenca negativa indica que a referencia percorreu menos distancia.

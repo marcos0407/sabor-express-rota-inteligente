@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183d33">
+  <title>Sementes do Amanhã | Gestão de doações</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" data-page="inicio">
+      <span class="brand-mark">S</span>
+      <span><strong>Sementes</strong><small>GESTÃO DE DOAÇÕES</small></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <button class="nav-link active" data-page="inicio"><span>⌂</span> Visão geral</button>
+      <button class="nav-link" data-page="estoque"><span>▤</span> Estoque</button>
+      <button class="nav-link" data-page="movimentacoes"><span>↕</span> Movimentações</button>
+      <button class="nav-link" data-page="doadores"><span>♡</span> Doadores</button>
+    </nav>
+    <div class="sidebar-note"><span class="online-dot"></span> Controle organizado,<br>cuidado que continua.</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">ONG Sementes do Amanhã</p>
+        <h1 id="page-title">Visão geral</h1>
+      </div>
+      <button class="button button-primary" id="quick-movement">＋ Registrar doação</button>
+    </header>
+
+    <section class="page active" id="page-inicio">
+      <div class="welcome">
+        <div><p class="eyebrow light">CUIDADO EM CADA DETALHE</p><h2>Um estoque organizado<br>faz mais chegar a quem precisa.</h2>
+        <p>Acompanhe doações, itens essenciais e o que precisa de atenção.</p></div>
+        <div class="welcome-stat"><strong>150</strong><span>crianças atendidas</span></div>
+      </div>
+      <div class="stat-grid" id="summary"></div>
+      <div class="section-heading"><div><p class="eyebrow">ACOMPANHAMENTO</p><h2>O que precisa de atenção</h2></div></div>
+      <div class="alert-grid">
+        <article class="panel alert-panel"><div class="panel-title"><span class="alert-icon amber">!</span><div><h3>Estoque baixo</h3><p>Itens no mínimo ou abaixo</p></div></div><div id="low-alerts" class="alert-list"></div></article>
+        <article class="panel alert-panel"><div class="panel-title"><span class="alert-icon coral">◷</span><div><h3>Validade próxima</h3><p>Produtos vencendo nos próximos 30 dias</p></div></div><div id="expiry-alerts" class="alert-list"></div></article>
+      </div>
+      <article class="panel" id="expired-panel" hidden><div class="panel-title"><span class="alert-icon coral">!</span><div><h3>Produtos vencidos</h3><p>Estes itens não são considerados disponíveis para saída.</p></div></div><div id="expired-alerts" class="alert-list"></div></article>
+      <article class="panel"><div class="section-heading compact"><div><p class="eyebrow">ATIVIDADE</p><h2>Movimentações recentes</h2></div><button class="text-button" data-page="movimentacoes">Ver histórico →</button></div><div id="recent-movements"></div></article>
+    </section>
+
+    <section class="page" id="page-estoque" hidden>
+      <div class="section-heading"><div><p class="eyebrow">CATÁLOGO DE DOAÇÕES</p><h2>Produtos e quantidades disponíveis</h2></div><div class="section-actions"><a class="button button-quiet" href="/api/stock.csv">Exportar estoque</a><button class="button button-primary" id="show-product-form">＋ Novo produto</button></div></div>
+      <form class="panel inline-form hidden" id="product-form">
+        <h3>Cadastrar produto</h3><div class="form-grid">
+          <label>Nome do produto<input name="name" required maxlength="100" placeholder="Ex.: Arroz"></label>
+          <label>Categoria<select name="category" required><option value="">Selecione</option><option>Alimentos</option><option>Roupas</option><option>Higiene</option><option>Material escolar</option><option>Brinquedos</option><option>Outros</option></select></label>
+          <label>Unidade<input name="unit" required maxlength="20" placeholder="un, kg, pacote..."></label>
+          <label>Estoque mínimo<input name="min_stock" type="number" min="0" step="0.01" value="0" required></label>
+        </div><div class="form-actions"><button type="button" class="button button-quiet" data-cancel="product-form">Cancelar</button><button class="button button-primary">Salvar produto</button></div>
+      </form>
+      <div class="toolbar"><label class="search"><span>⌕</span><input id="product-search" placeholder="Buscar produto ou categoria"></label><span id="product-count" class="muted"></span></div>
+      <article class="panel table-panel"><div id="products-table"></div></article>
+    </section>
+
+    <section class="page" id="page-movimentacoes" hidden>
+      <div class="section-heading"><div><p class="eyebrow">RASTREABILIDADE</p><h2>Histórico de movimentações</h2></div></div>
+      <div class="toolbar filters"><label>De<input type="date" id="movement-since"></label><label>Até<input type="date" id="movement-until"></label><button class="button button-secondary" id="apply-filters">Filtrar</button><a class="button button-quiet" id="export-report" href="/api/reports.csv">Exportar CSV</a></div>
+      <article class="panel table-panel"><div id="movements-table"></div></article>
+    </section>
+
+    <section class="page" id="page-doadores" hidden>
+      <div class="section-heading"><div><p class="eyebrow">REDE DE SOLIDARIEDADE</p><h2>Doadores</h2></div><button class="button button-primary" id="show-donor-form">＋ Novo doador</button></div>
+      <form class="panel inline-form hidden" id="donor-form"><h3>Cadastrar doador</h3><div class="form-grid">
+        <label>Nome ou organização<input name="name" required maxlength="100"></label><label>Contato (opcional)<input name="contact" maxlength="120" placeholder="Telefone ou e-mail"></label>
+      </div><div class="form-actions"><button type="button" class="button button-quiet" data-cancel="donor-form">Cancelar</button><button class="button button-primary">Salvar doador</button></div></form>
+      <article class="panel table-panel"><div id="donors-table"></div></article>
+    </section>
+
+    <div class="modal-backdrop" id="movement-modal" hidden>
+      <form class="modal panel" id="movement-form">
+        <button type="button" class="modal-close" id="close-movement" aria-label="Fechar">×</button>
+        <p class="eyebrow">REGISTRO DE ESTOQUE</p><h2 id="movement-heading">Registrar doação</h2>
+        <div class="form-grid">
+          <label>Tipo<select name="kind" id="movement-kind"><option value="entrada">Entrada / doação recebida</option><option value="saida">Saída / item entregue</option></select></label>
+          <label>Produto<select name="product_id" id="movement-product" required></select></label>
+          <label>Quantidade<input name="quantity" type="number" min="0.01" step="0.01" required></label>
+          <label id="donor-field">Doador<select name="donor_id" id="movement-donor"><option value="">Não informado</option></select></label>
+          <label id="expiry-field">Validade (opcional)<input name="expires_at" type="date"></label>
+          <label id="recipient-field" class="hidden">Atividade ou destino (opcional)<input name="recipient" maxlength="100" placeholder="Ex.: atividade ou família"></label>
+          <label class="full-field">Observações (opcional)<input name="notes" maxlength="300"></label>
+        </div><div class="form-actions"><button type="button" class="button button-quiet" id="cancel-movement">Cancelar</button><button class="button button-primary">Salvar movimentação</button></div>
+      </form>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>
